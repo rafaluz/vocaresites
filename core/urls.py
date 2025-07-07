@@ -34,4 +34,5 @@ urlpatterns = [
 
     # app de orçamentos
     path("orcamentos/", include('orcamentos.urls')),
+    path("orcamentos/orcamento_solicitado/", views.orcamento_solicitado ,name='orcamento_solicitado'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

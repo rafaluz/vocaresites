@@ -1,0 +1,45 @@
+.timeline {
+  list-style: none;
+  padding: 20px 0;
+  position: relative;
+  margin-left: 0;
+}
+
+.timeline:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px; /* Linha na lateral esquerda */
+  width: 3px;
+  background-color: #dee2e6;
+}
+
+.timeline > li {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 60px; /* Espaço para a bolinha e linha */
+}
+
+.timeline > li > .timeline-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  background-color: var(--bs-primary);
+  color: white;
+  text-align: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.timeline > li > .timeline-panel {
+  position: relative;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 15px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}

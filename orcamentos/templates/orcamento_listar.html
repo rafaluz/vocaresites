@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Todos os Orçamentos{% endblock title %}
+
+{% block content %}
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-start">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Todos os Orçamentos</li>
+      </ol>
+    </nav>
+
+    <!-- exibindo messages do django -->
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+<h1>Todos os Pedidos</h1>
+
+<div class="row">
+  <table id='myTable' class="table table-striped">
+    <thead>
+      <tr>
+        <th scope="col">Cliente</th>
+        <th scope="col">Telefone</th>
+        <th scope="col">Recebimento</th>
+        <th scope="col">Entrega Desejada</th>
+        <th scope="col">Responsavel</th>
+        <th scope="col">Status</th>
+        <th scope="col">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for object in object_list %}
+      <tr>
+        <td>{{ object.nome }}</td>
+        <td>{{ object.telefone }}</td>
+        <td>{{ object.data_recebimento|date:"d/m/Y H:i" }}</td>
+        <td>{{ object.data_entrega_desejada|date:"d/m/Y" }} 
+            ({{object.dias_para_entrega}} dias)</td>
+        <td>{% if object.responsavel %} {{ object.responsavel }} {% else %} N/A {% endif %}</td>
+        <td>
+          {% if object.status == 'recebido' %}
+          <span class="badge text-bg-info w-100">{{ object.status }}</span>
+          {% elif object.status == 'aceito' %}
+          <span class="badge text-bg-success w-100">{{ object.status }}</span>
+          {% elif object.status == 'finalizado' %}
+          <span class="badge text-bg-secondary w-100">{{ object.status }}</span>
+          {% elif object.status == 'recusado' %}
+          <span class="badge text-bg-danger w-100">{{ object.status }}</span>
+          {% elif object.status == 'cancelado' %}
+          <span class="badge text-bg-warner w-100">{{ object.status }}</span>
+          {% endif %}
+        </td>
+        <td>
+
+          {% if request.user.is_staff %}
+          <a href="{% url 'orcamento_editar' object.id %}" class="btn btn-sm btn-outline-warning" data-bs-toggle="tooltip"
+            data-bs-title="Edit">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </a>
+          <a href="{% url 'orcamento_remover' object.id %}" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip"
+            data-bs-title="Delete" data-id="">
+            <i class="fa-solid fa-trash"></i>
+          </a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+
+</div>
+
+<script>
+
+</script>
+{% endblock content %}
+
+{{ block.super }}
+{{ form.media }}

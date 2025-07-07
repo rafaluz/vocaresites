@@ -1,11 +1,959 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>index</h1>
-</body>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vocare Sites</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <!-- CSS do Summernote (CDN) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- meu css / timeline -->
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+  </head>
+  <body>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">Vocare <strong>Sites</strong></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">XXXXX</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">XXXXX</a>
+            </li>
+          </ul>
+          <a class="btn btn-primary ms-auto" href="#">Faça um Orçamento</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- conteúdo central -->
+    <main>
+      <!-- seção inicial -->
+      <section id="inicio" class="container py-2">
+        <div class="row">
+          <div class="col-md-6 d-flex flex-column justify-content-center">
+            <span
+              class="align-self-start border rounded-5 py-2 px-3 d-inline-flex align-items-center gap-2"
+            >
+              <i class="fas fa-lightbulb text-primary"></i>
+              Soluções Inovadoras
+            </span>
+            <h1>Impulsionamos negócios com sites profissionais e rápidos</h1>
+            <p>
+              Crie sua presença online com design moderno, desempenho otimizado
+              e foco em resultados. Atraia mais clientes e converta vendas.
+            </p>
+            <a href="" class="btn btn-primary align-self-start">
+              Faça um Orçamento
+            </a>
+          </div>
+          <div class="col-md-6">
+            <img
+              src="{% static 'img/inicio.webp' %}"
+              alt=""
+              class="img-fluid"
+            />
+          </div>
+        </div>
+        <div class="row py-5 g-3">
+          <div class="col-md-4">
+            <div class="d-flex gap-2 p-4 rounded h-100 border">
+              <span class="pt-2 pe-3"
+                ><i class="fas fa-globe fa-2x text-primary mb-3"></i>
+              </span>
+              <div>
+                <h4>Presença Online Profissional</h4>
+                <p>
+                  Tenha um site estratégico, bonito e funcional, do jeito que
+                  seu público espera encontrar você.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-2 p-4 rounded h-100 border">
+              <span class="pt-2 pe-3"
+                ><i class="fas fa-bolt fa-2x text-primary mb-3"></i>
+              </span>
+              <div>
+                <h4>Entrega Ágil</h4>
+                <p>
+                  Landing pages, blogs e lojas virtuais no ar em tempo recorde,
+                  sem perder a qualidade.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-2 p-4 rounded h-100 border">
+              <span class="pt-2 pe-3"
+                ><i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+              </span>
+              <div>
+                <h4>Segurança e Estabilidade</h4>
+                <p>
+                  Utilizamos tecnologias confiáveis e atualizadas para garantir
+                  que seu site esteja sempre protegido e disponível.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- seção conheça nossos serviços -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <!-- Título e subtítulo -->
+          <div class="text-center mb-5">
+            <h2 class="fw-bold">Conheça Nossos Serviços</h2>
+            <p class="text-muted">
+              Soluções que unem estética, funcionalidade e performance
+            </p>
+          </div>
+
+          <div class="row align-items-center">
+            <!-- Coluna Esquerda: Texto Institucional -->
+            <div
+              class="col-md-4 mb-4 mb-md-0 d-flex flex-column justify-content-between"
+            >
+              <div>
+                <h2 class="fw-bold mb-3">Soluções sob medida para sua marca</h2>
+                <p>
+                  Oferecemos serviços completos para levar sua presença digital
+                  a outro nível. Desde o planejamento até a entrega, focamos em
+                  criar sites que comunicam bem, geram credibilidade e ajudam
+                  seu negócio a crescer.
+                </p>
+
+                <p>
+                  Trabalhamos com WordPress, HTML/CSS e soluções de e-commerce
+                  para entregar exatamente o que você precisa.
+                </p>
+              </div>
+
+              <div>
+                <a href="" class="btn btn-outline-primary"
+                  >Solicite seu projeto</a
+                >
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Cards de Serviço -->
+            <div class="col-md-8">
+              <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-6">
+                  <div class="border rounded p-4 h-100 bg-white">
+                    <i class="fas fa-laptop-code fa-2x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Sites Profissionais</h5>
+                    <p>
+                      Criação de sites institucionais, portfólios e landing
+                      pages com design moderno e responsivo.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6">
+                  <div class="border rounded p-4 h-100 bg-white">
+                    <i class="fas fa-shopping-cart fa-2x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Lojas Virtuais</h5>
+                    <p>
+                      Soluções completas em e-commerce com WooCommerce: visual
+                      atraente e estrutura para vender mais.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6">
+                  <div class="border rounded p-4 h-100 bg-white">
+                    <i class="fas fa-rocket fa-2x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Desempenho e SEO</h5>
+                    <p>
+                      Sites otimizados para carregar rápido, ranquear no Google
+                      e entregar melhor experiência ao usuário.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-6">
+                  <div class="border rounded p-4 h-100 bg-white">
+                    <i class="fas fa-tools fa-2x text-primary mb-3"></i>
+                    <h5 class="fw-bold">Suporte e Manutenção</h5>
+                    <p>
+                      Pacotes flexíveis de suporte para manter seu site sempre
+                      atualizado, seguro e funcionando bem.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- seção de clientes -->
+      <section class="container">
+        <div class="row align-items-center py-5">
+          <!-- Coluna esquerda -->
+          <div class="col-md-4 text-md-start text-center mb-4 mb-md-0">
+            <h2 class="fw-bold">O que nossos clientes dizem</h2>
+            <p class="text-muted">
+              Por que confiam na <strong>Vocare Sites</strong>
+            </p>
+
+            <!-- Botões de navegação do carousel -->
+            <div
+              class="d-flex gap-3 justify-content-md-start justify-content-center mt-3"
+            >
+              <button
+                class="btn btn-outline-primary"
+                type="button"
+                data-bs-target="#carouselClientes"
+                data-bs-slide="prev"
+              >
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button
+                class="btn btn-outline-primary"
+                type="button"
+                data-bs-target="#carouselClientes"
+                data-bs-slide="next"
+              >
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna direita -->
+          <div class="col-md-8">
+            <div
+              id="carouselClientes"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                  <div class="row g-3">
+                    <!-- cliente 1 -->
+                    <div class="col-md-6">
+                      <div class="border rounded p-3 h-100">
+                        <div class="mb-2 text-warning">★★★★★</div>
+                        <p>
+                          "Excelente atendimento, site rápido e bonito! Foi uma
+                          ótima experiencia comprar um site com vocês!
+                          Recomendo."
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                          <img
+                            src="{% static 'img/login.jpg' %}"
+                            alt="Foto"
+                            class="rounded-circle me-2"
+                            width="40"
+                            height="40"
+                          />
+                          <div>
+                            <strong>Joana Silva</strong><br />
+                            <small class="text-muted">02/07/2025</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- cliente 2 -->
+                    <div class="col-md-6">
+                      <div
+                        class="border rounded p-3 h-100 d-flex flex-column justify-between"
+                      >
+                        <div class="mb-2 text-warning">★★★★★</div>
+                        <p>
+                          "Entrega no prazo e suporte rápido. Já fiz dois sites
+                          com a empresa. Recomendo!"
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                          <img
+                            src="{% static 'img/login.jpg' %}"
+                            alt="Foto"
+                            class="rounded-circle me-2"
+                            width="40"
+                            height="40"
+                          />
+                          <div>
+                            <strong>Lucas Ferreira</strong><br />
+                            <small class="text-muted">25/06/2025</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                  <div class="row g-3">
+                    <!-- cliente 3 -->
+                    <div class="col-md-6">
+                      <div class="border rounded p-3 h-100">
+                        <div class="mb-2 text-warning">★★★★☆</div>
+                        <p>
+                          "Atendimento rápido, o desenvolvedor tirou todas as
+                          minhas dúvidas, no geral estou satisfeita."
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                          <img
+                            src="{% static 'img/login.jpg' %}"
+                            alt="Foto"
+                            class="rounded-circle me-2"
+                            width="40"
+                            height="40"
+                          />
+                          <div>
+                            <strong>Maria Iracir</strong><br />
+                            <small class="text-muted">12/06/2025</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- cliente 4 -->
+                    <div class="col-md-6">
+                      <div class="border rounded p-3 h-100">
+                        <div class="mb-2 text-warning">★★★★★</div>
+                        <p>
+                          "Essa empresa nunca me deixa na mão. O desenvolvedor é
+                          super gente boa, excelente atendimento, site rápido e
+                          bonito!"
+                        </p>
+                        <div class="d-flex align-items-center mt-3">
+                          <img
+                            src="{% static 'img/login.jpg' %}"
+                            alt="Foto"
+                            class="rounded-circle me-2"
+                            width="40"
+                            height="40"
+                          />
+                          <div>
+                            <strong>Evandro Santos</strong><br />
+                            <small class="text-muted">20/05/2025</small>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- -------- -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- seção quem somos -->
+      <section class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h2>Quem Somos</h2>
+            <h3>Transformamos ideias em sites que geram resultado</h3>
+            <p>
+              Somos uma agência especializada na criação de sites modernos,
+              rápidos e estratégicos. Ajudamos empresas e profissionais a
+              construírem uma presença digital forte, com foco em conversão e
+              experiência do usuário.
+            </p>
+            <ul>
+              <li>Projetos personalizados para cada tipo de negócio.</li>
+              <li>Design responsivo, seguro e otimizado para buscadores.</li>
+              <li>
+                Atendimento direto, ágil e focado no que importa: resultado.
+              </li>
+            </ul>
+          </div>
+          <!-- Coluna 2: Imagens -->
+          <div class="col-md-6">
+            <div class="d-flex">
+              <!-- Imagem grande à esquerda -->
+              <div class="me-3 w-50">
+                <img
+                  src="{% static 'img/login.jpg' %}"
+                  class="img-fluid rounded h-100 w-100 object-fit-cover"
+                  alt="Imagem 1"
+                />
+              </div>
+
+              <!-- Duas imagens empilhadas à direita -->
+              <div class="d-flex flex-column w-50 gap-3">
+                <img
+                  src="{% static 'img/login.jpg' %}"
+                  class="img-fluid rounded"
+                  alt="Imagem 2"
+                />
+                <img
+                  src="{% static 'img/login.jpg' %}"
+                  class="img-fluid rounded"
+                  alt="Imagem 3"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- seção faça o orçamento (formulário) -->
+      <section class="py-5 bg-light" id="orcamento">
+        <div class="container">
+          <!-- Título -->
+          <div class="text-center mb-5">
+            <h2 class="fw-bold">Solicite seu Orçamento</h2>
+            <p class="text-muted">
+              Transforme sua ideia em um site profissional
+            </p>
+          </div>
+
+          <div class="row">
+            <!-- esquerda: timeline -->
+            <h3>Como Funciona</h3>
+            <div class="col-md-5 pe-md-5">
+              <ul class="timeline">
+                <li>
+                  <div class="timeline-badge">1</div>
+                  <div class="timeline-panel">
+                    <p>
+                      <strong>Você solicita o orçamento.</strong> <br />
+                      Preencha o formulário com os detalhes do projeto.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div class="timeline-badge">2</div>
+                  <div class="timeline-panel">
+                    <p>
+                      <strong>Analisamos e respondemos.</strong> Enviamos uma
+                      proposta personalizada para sua necessidade.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div class="timeline-badge">3</div>
+                  <div class="timeline-panel">
+                    <p>
+                      <strong>Proposta aceita.</strong> O contrato é firmado e
+                      iniciamos o projeto com base no combinado.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div class="timeline-badge">4</div>
+                  <div class="timeline-panel">
+                    <p>
+                      <strong>Desenvolvimento.</strong> Criamos o site e
+                      coletamos seu feedback para ajustes finais.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div class="timeline-badge">5</div>
+                  <div class="timeline-panel">
+                    <p>
+                      <strong>Entrega e sucesso!</strong> Entregamos o projeto
+                      final e garantimos sua satisfação.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Formulário -->
+            <div class="col-md-7 bg-white p-5 shadow rounded-3">
+              <form method="post" action="{% url 'index' %}" class="">
+                {% csrf_token %}
+
+                <!-- Nome -->
+                <div class="input-group mb-3">
+                  <span class="input-group-text"
+                    ><i class="fas fa-user"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="id_nome"
+                    class="form-control py-3"
+                    name="nome"
+                    placeholder="Seu nome"
+                    required
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="input-group mb-3">
+                  <span class="input-group-text"
+                    ><i class="fas fa-envelope"></i
+                  ></span>
+                  <input
+                    type="email"
+                    id="id_email"
+                    class="form-control py-3"
+                    name="email"
+                    placeholder="Seu email"
+                    required
+                  />
+                </div>
+
+                <!-- Telefone -->
+                <div class="input-group mb-3">
+                  <span class="input-group-text py-3"
+                    ><i class="fas fa-phone"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="id_telefone"
+                    class="form-control"
+                    name="telefone"
+                    placeholder="Telefone com DDD"
+                  />
+                </div>
+
+                <!-- Data e Orçamento -->
+                <div class="row">
+                  <div class="col-md-6">
+                    <label for="id_data_entrega_desejada" class="form-label"
+                      >Data de Entrega Desejada</label
+                    >
+                    <div class="input-group mb-3">
+                      <span class="input-group-text"
+                        ><i class="fas fa-calendar-alt"></i
+                      ></span>
+                      <input
+                        type="date"
+                        id="id_data_entrega_desejada"
+                        class="form-control py-3"
+                        name="data_entrega_desejada"
+                        placeholder="Data de entrega desejada"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="id_orcamento_estimado" class="form-label"
+                      >Orçamento Estimado</label
+                    >
+                    <div class="input-group mb-3">
+                      <span class="input-group-text"
+                        ><i class="fas fa-coins"></i
+                      ></span>
+                      <input
+                        type="number"
+                        id="id_orcamento_estimado"
+                        class="form-control py-3"
+                        name="orcamento_estimado"
+                        placeholder="R$ 0,00"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Descrição com Summernote -->
+                <div class="mb-4">
+                  <label for="id_descricao" class="form-label"
+                    >Descreva seu projeto com detalhes...</label
+                  >
+                  <textarea
+                    id="id_descricao"
+                    class="form-control summernote"
+                    name="descricao"
+                    placeholder="Descreva seu projeto com detalhes..."
+                  ></textarea>
+                </div>
+
+                <!-- Botão -->
+                <div class="text-center">
+                  <button type="submit" class="btn btn-lg btn-primary px-5">
+                    Enviar Solicitação
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- seção de duvidas frequentes -->
+      <section class="py-5 bg-light">
+        <div class="container">
+          <div class="row">
+            <!-- Coluna 1: Título + Cards de Contato -->
+            <div class="col-md-4 mb-4">
+              <h2 class="fw-bold">Tem alguma dúvida?</h2>
+              <p class="text-muted">
+                Confira as perguntas frequentes ou entre em contato conosco.
+              </p>
+
+              <!-- Card: E-mail -->
+              <a
+                href="mailto:contato@vocaresites.com.br"
+                class="text-decoration-none"
+              >
+                <div class="card mb-3 shadow-sm">
+                  <div class="card-body d-flex align-items-center">
+                    <i class="fas fa-envelope fa-2x text-primary me-3"></i>
+                    <div class="text-start">
+                      <h6 class="mb-0 text-dark">E-mail</h6>
+                      <p class="mb-0 text-muted">contato@vocaresites.com.br</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card: WhatsApp -->
+              <a
+                href="https://wa.me/5599999999999"
+                target="_blank"
+                class="text-decoration-none"
+              >
+                <div class="card shadow-sm">
+                  <div class="card-body d-flex align-items-center">
+                    <i class="fab fa-whatsapp fa-2x text-primary me-3"></i>
+                    <div class="text-start">
+                      <h6 class="mb-0 text-dark">WhatsApp</h6>
+                      <p class="mb-0 text-muted">(99) 99999-9999</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Coluna 2: Accordion de Dúvidas -->
+            <div class="col-md-8">
+              <div class="accordion accordion-flush" id="faqAccordion">
+                <!-- Prazo de Entrega -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading1">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse1"
+                    >
+                      Qual o prazo de entrega do site?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse1"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Costumamos entregar em menos de 15 dias, dependendo da
+                      complexidade do projeto.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Formas de Pagamento -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading2">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse2"
+                    >
+                      Como funciona o pagamento?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Você pode pagar o valor total à vista via Pix ou cartão,
+                      ou dividir: 50% no início e 50% na entrega (apenas via
+                      Pix).
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Outros Custos -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading3">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse3"
+                    >
+                      Terei outros custos depois?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse3"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      No orçamento já detalhamos todos os custos, incluindo
+                      domínio, hospedagem e demais taxas, sem surpresas.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Atualizações Futuras -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading4">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse4"
+                    >
+                      E se eu precisar atualizar o site depois?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse4"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Basta entrar em contato! Realizamos orçamentos
+                      personalizados para manutenções ou novas funcionalidades.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Posso editar meu site sozinho? -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading5">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse5"
+                    >
+                      Eu mesmo poderei editar meu site depois?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse5"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Se desejar, podemos criar o site com WordPress, permitindo
+                      que você edite textos e imagens sem precisar programar.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Já tenho um site, posso migrar? -->
+                <div class="accordion-item mb-2">
+                  <h2 class="accordion-header" id="heading6">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapse6"
+                    >
+                      Já tenho um site, posso migrar para vocês?
+                    </button>
+                  </h2>
+                  <div
+                    id="collapse6"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Sim! Migramos seu site para uma nova estrutura moderna,
+                      mantendo o conteúdo e otimizando para performance.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- rodapé -->
+      <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+          <div class="row text-center text-md-start">
+            <!-- Coluna 1: Logo + redes sociais -->
+            <div class="col-md-6 mb-4">
+              <img
+                src="{% static 'img/login.jpg' %}"
+                class="rounded-circle mb-2"
+                width="40"
+                height="40"
+                alt="Logo"
+              />
+              <h5 class="fw-bold">Vocare Sites</h5>
+              <p class="small">Transformando ideias em presença digital.</p>
+              <div
+                class="d-flex justify-content-center justify-content-md-start gap-2 mt-3"
+              >
+                <a
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  class="btn btn-outline-light btn-sm rounded-circle"
+                >
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a
+                  href="https://wa.me/5599999999999"
+                  target="_blank"
+                  class="btn btn-outline-light btn-sm rounded-circle"
+                >
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+                <a
+                  href="mailto:contato@vocareai.com.br"
+                  class="btn btn-outline-light btn-sm rounded-circle"
+                >
+                  <i class="fas fa-envelope"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Coluna 2: Nossos serviços -->
+            <div class="col-md-2 mb-4">
+              <h6 class="fw-bold mb-3">Nossos Serviços</h6>
+              <p class="mb-1">Landing Pages</p>
+              <p class="mb-1">Sites Institucionais</p>
+              <p class="mb-1">Blogs Profissionais</p>
+              <p class="mb-1">Lojas Virtuais</p>
+            </div>
+
+            <!-- Coluna 3: Área administrativa -->
+            <div class="col-md-2 mb-4">
+              <h6 class="fw-bold mb-3">Área Administrativa</h6>
+              <a
+                href="{% url 'login' %}"
+                class="text-white text-decoration-none"
+                >Entrar</a
+              >
+            </div>
+
+            <!-- Coluna 4: Ajuda -->
+            <div class="col-md-2 mb-4">
+              <h6 class="fw-bold mb-3">Ajuda</h6>
+              <p class="mb-2">
+                <a
+                  href="https://wa.me/5599999999999?text=Olá!+Preciso+de+suporte+técnico"
+                  target="_blank"
+                  class="text-white text-decoration-none"
+                >
+                  Suporte
+                </a>
+              </p>
+              <p>
+                <a
+                  href="https://wa.me/5599999999999?text=Olá!+Gostaria+de+falar+com+a+equipe+da+Vocare+Sites"
+                  target="_blank"
+                  class="text-white text-decoration-none"
+                >
+                  Fale com a gente
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Linha separadora e copyright -->
+          <hr class="border-light" />
+          <div class="text-center small">
+            © Copyright {{ now|date:"Y" }} <strong>Vocare Sites</strong>. Todos
+            os direitos reservados.
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- <script src="{% static 'datatable/jquery-3.7.1.min.js' %}"></script> -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- summernote -->
+    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        $("#id_descricao").summernote({
+          height: 200,
+          toolbar: [
+            ["style", ["bold", "italic", "underline"]],
+            ["para", ["ul", "ol"]],
+            ["insert", ["link"]],
+          ],
+          disableDragAndDrop: true,
+        });
+      });
+    </script>
+
+    <!-- mascaras para os inputs dos formularios -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        // Máscara para Celular: (00) 00000-0000
+        $("#id_telefone").inputmask("(99) 99999-9999", { placeholder: "_" });
+
+        // Máscara para data: DD/MM/AAAA
+        $("#id_data_entrega_desejada, #id_data_finalizacao").inputmask(
+          "99/99/9999",
+          {
+            placeholder: "dd/mm/aaaa",
+            showMaskOnHover: false,
+            showMaskOnFocus: true,
+          }
+        );
+
+        // Máscara para valor monetário (R$ 1.234,56)
+        $("#id_orcamento_estimado").inputmask("currency", {
+          prefix: "R$ ",
+          radixPoint: ",",
+          groupSeparator: ".",
+          allowMinus: false,
+          autoGroup: true,
+          digits: 2,
+          digitsOptional: false,
+          placeholder: "0",
+          rightAlign: false,
+          removeMaskOnSubmit: true,
+        });
+      });
+    </script>
+  </body>
 </html>

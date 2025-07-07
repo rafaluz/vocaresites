@@ -17,7 +17,9 @@
     
     <!-- <link href="https://cdn.datatables.net/v/bs5/dt-2.0.8/datatables.min.css" rel="stylesheet"> -->
     <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
-    
+    <!-- CSS do Summernote (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
+
      <style>
 
         :root {
@@ -139,8 +141,30 @@
     
     
     {% block scripts %}
+   
     <!-- <script src="{% static 'datatable/jquery-3.7.1.min.js' %}"></script> -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    
+    
+     <!-- summernote -->
+    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+
+    <script>
+    $(document).ready(function() {
+        $('#id_descricao').summernote({
+        height: 200,
+        toolbar: [
+            ['style', ['bold', 'italic', 'underline']],
+            ['para', ['ul', 'ol']],
+            ['insert', ['link']],
+        ],
+        disableDragAndDrop: true
+        });
+    });
+    </script>
+    
+    
     <!-- datatable -->
     <!-- <script src="{% static 'datatable/dataTables.min.js' %}"></script> -->
     <!-- <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script> -->
@@ -201,17 +225,31 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
     <script>
         $(document).ready(function () {
-            // Máscara para CPF: 000.000.000-00
-            $("#id_cpf_cliente").inputmask("999.999.999-99", { placeholder: "_" });
-    
             // Máscara para Celular: (00) 00000-0000
-            $("#id_telefone_cliente").inputmask("(99) 99999-9999", { placeholder: "_" });
-    
-            // Validação para e-mail
-            // $("#id_email_cliente").inputmask({
-            //     alias: "email"
-            // });
+            $("#id_telefone").inputmask("(99) 99999-9999", { placeholder: "_" });
+            
+            // Máscara para data: DD/MM/AAAA
+            $("#id_data_entrega_desejada, #id_data_finalizacao").inputmask("99/99/9999", {
+            placeholder: "dd/mm/aaaa",
+            showMaskOnHover: false,
+            showMaskOnFocus: true
+            });
+
+            // Máscara para valor monetário (R$ 1.234,56)
+            $("#id_valor_cobrado, #id_custo_desenvolvedor, #id_orcamento_estimado").inputmask("currency", {
+            prefix: "R$ ",
+            radixPoint: ",",
+            groupSeparator: ".",
+            allowMinus: false,
+            autoGroup: true,
+            digits: 2,
+            digitsOptional: false,
+            placeholder: "0",
+            rightAlign: false,
+            removeMaskOnSubmit: true
+            });
         });
+        
     </script>
     
 

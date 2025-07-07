@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %} Remover Pedido {% endblock title %}
+
+{% block content %}
+
+
+<h2 class="mb-5">Remover Pedido</h2>
+
+
+<form method="post">{% csrf_token %}
+    <p>Tem certeza que deseja remover o Orçamento <strong>{{object.id }}</strong> do cliente <strong>{{object.nome }}</strong>?</p>
+    <p>Esta ação não podera ser revertida.</p>
+
+    <div class="my-5">
+        <a href="{% url 'orcamento_listar' %}" class="btn btn-outline-warning me-2">Cancelar</a>
+        <input type="submit" value="Confirmar remoção" class="btn btn-outline-danger">
+    </div>
+
+</form>
+
+
+
+
+{% endblock content%}
