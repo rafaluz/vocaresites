@@ -29,6 +29,14 @@
             <label class="control-label">{{ field.label }}</label>
             {{ field|add_class:"form-control input-md" }}
         </div>
+        
+        {% elif field.name == 'pago' %}
+        <div class="form-group col-md-6 form-check form-switch mt-4">
+            {{ field|add_class:"form-check-input" }}
+            <label class="form-check-label" for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+        </div>
         {% else %}
 
         <div class="form-group  col-md-6">

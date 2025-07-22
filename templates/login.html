@@ -16,24 +16,30 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
 
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+
     <style>
       body {
-        /* background-color: #10263e; */
-        /* background: linear-gradient(to right, #10263e, #2ECC71); */
-        /* background: linear-gradient(to right, #10263e, #1e653c); */
-        /* background: -webkit-linear-gradient(91deg, #10263e,#10263e,#2ecc71);Chrome 10-25, Safari 5.1-6                           */
-        /* background: linear-gradient(91deg, #10263e,#10263e,#2ecc71);                                              */
-        background: linear-gradient(
+        /* background: linear-gradient(
           91deg,
           #000000,
           #10263e,
           #ffc451
-        ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+        );  */
+
         display: flex;
         flex-direction: column;
         height: 100vh;
         align-items: center;
         justify-content: center;
+      }
+
+      .bg-gradient {
+        background: linear-gradient(
+          45deg,
+          var(--mycolor-text-dark),
+          var(--mycolor-primary)
+        ) !important;
       }
 
       .container-login {
@@ -44,7 +50,7 @@
       }
 
       .img-login {
-        background-image: url("{% static 'img/login.JPG' %}");
+        background-image: url("{% static 'img/logovocaresites.png' %}");
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -62,22 +68,21 @@
     </style>
   </head>
 
-  <body class="p-2">
-    <div class="row container text-left pb-3">
-      <a href="{% url 'index' %}" class="site-back"
-        ><span
-          ><i class="fa-solid fa-arrow-left site-back-icon"></i> VOLTAR AO
-          SITE</span
-        ></a
-      >
-    </div>
-    <section class="container container-login rounded">
+  <body class="p-2 bg-gradient">
+    <section class="container rounded">
       <div class="row">
-        <div class="col-md-6 img-login">
-          <!-- <img src="{% static 'my_img/login.JPEG' %}" alt="" class="img-fluid"> -->
-        </div>
         <div class="col-md-6 p-5">
-          <h3 class="text-center my-5">Vocare Sites</h3>
+          <a href="{% url 'index' %}" class="site-back">
+            <img
+              src="{% static 'img/logovocaresites.png' %}"
+              alt=""
+              class="img-fluid"
+            />
+          </a>
+        </div>
+        <div class="col-md-6 p-5 container-login rounded-4">
+          <h3 class="text-center mt-5">Vocare Sites</h3>
+          <p class="text-center mb-5">Área exclusiva para administradores</p>
           {% if form.errors %}
           <div
             class="alert alert-danger alert-dismissible fade show"
@@ -106,7 +111,7 @@
 
             <input
               type="submit"
-              class="btn btn-lg btn-outline-success w-100"
+              class="btn btn-lg btn-outline-primary w-100"
               value="Entrar"
             />
           </form>

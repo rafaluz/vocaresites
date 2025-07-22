@@ -16,7 +16,7 @@ def dashboard(request):
 class CadastrarOrcamento(CreateView):
     model = SolicitacaoOrcamento
     template_name = 'orcamento_cadastrar.html'
-    fields = ['nome','email','telefone','data_entrega_desejada','descricao','orcamento_estimado']
+    fields = ['nome','email','telefone','data_entrega_desejada','descricao']
 
     def get_success_url(self):
         messages.add_message(self.request, messages.SUCCESS, "Orçamento cadastrado com sucesso!")
@@ -29,8 +29,8 @@ class ListarOrcamento(ListView):
 class EditarOrcamento(UpdateView):
     model = SolicitacaoOrcamento
     template_name = 'orcamento_editar.html'
-    # fields = ['nome','email','telefone','data_entrega_desejada','descricao','orcamento_estimado']
-    fields = '__all__'
+    fields = ['nome','email','telefone','data_entrega_desejada','descricao','valor_cobrado','custo_desenvolvedor','status','contrato','pago','responsavel','data_finalizacao']
+    # fields = '__all__'
 
     def get_success_url(self):
         messages.add_message(self.request, messages.SUCCESS, "Orçamento alterado com sucesso!")

@@ -1,3 +1,271 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap');
+
+
+:root {
+  /* My Colors */
+  --mycolor-primary:#1C80EE;
+  --mycolor-bg-primary:#10324F;
+  /* #1F3CFF */
+  --mycolor-secondary:#BFD5E9;
+  --mycolor-secondary-light: #e8f1f9; 
+  --mycolor-secondary-dark: #7ba3c2;  
+  --mycolor-text-dark: #0A314D;
+  --mycolor-text: #93ADC5;
+
+  /* sobrescribe bootstrap colors conf */
+  /* --primary-color: var(--mycolor-primary);       */
+  /* --bs-primary: var(--mycolor-primary);  */
+  /* --bs-body-color: var(--mycolor-primary);  */
+  /* --bs-primary-rgb: var(--mycolor-primary);  */
+
+  --font-title: 'Poppins', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+} 
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+}
+
+/* body {
+    font-family: "Roboto";
+}
+ */
+
+
+
+.btn-primary {
+     --bs-btn-color: #fff;
+     --bs-btn-bg: var(--mycolor-primary);
+     --bs-btn-border-color: var(--mycolor-primary);
+     --bs-btn-hover-color: #fff;
+     --bs-btn-hover-bg: var(--mycolor-bg-primary);
+     --bs-btn-hover-border-color: var(--mycolor-bg-primary);
+     --bs-btn-focus-shadow-rgb: 49, 132, 253;
+     --bs-btn-active-color: #fff;
+     --bs-btn-active-bg: var(--mycolor-primary);
+     --bs-btn-active-border-color: var(--mycolor-primary);
+     --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+     --bs-btn-disabled-color: #fff;
+     --bs-btn-disabled-bg: var(--mycolor-primary);
+     --bs-btn-disabled-border-color: var(--mycolor-primary);
+}
+
+
+
+
+.btn-outline-primary {
+     --bs-btn-color: var(--mycolor-primary);
+     --bs-btn-border-color: var(--mycolor-primary);
+     --bs-btn-hover-color: #fff;
+     --bs-btn-hover-bg: var(--mycolor-primary);
+     --bs-btn-hover-border-color: var(--mycolor-primary);
+     --bs-btn-focus-shadow-rgb: 13, 110, 253;
+     --bs-btn-active-color: #fff;
+     --bs-btn-active-bg: var(--mycolor-primary);
+     --bs-btn-active-border-color: var(--mycolor-primary);
+     --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+     --bs-btn-disabled-color: var(--mycolor-primary);
+     --bs-btn-disabled-bg: transparent;
+     --bs-btn-disabled-border-color: var(--mycolor-primary);
+     --bs-gradient: none;
+}
+
+/* -------------- navbar ---------------- */
+.nav-link:hover {
+  color: var(--mycolor-primary);
+}
+/* -------------- acourdeon */
+.accordion-button:not(.collapsed) {
+  background-color: var(--mycolor-primary); /* ou qualquer cor personalizada */
+  color: #fff; /* cor do texto */
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1); /* deixa a setinha branca */
+}
+
+/* ---------- input form*/
+.form-control:focus {
+  /* border: 2px solid var(--mycolor-primary);  */
+  box-shadow: 0 0 0.2rem 0.1rem var(--mycolor-primary); 
+  outline: none; 
+  transition: border 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+
+/* --------- meus css --------- */
+/* My Colors */
+/* 
+--mycolor-primary:#10324F;
+--mycolor-secondary:#BFD5E9;
+--mycolor-text-dark: #0A314D;
+--mycolor-text: #93ADC5; 
+*/
+
+
+.mybg-primary {
+    background-color: var(--mycolor-primary);
+}
+.mybg-secondary {
+    background-color: var(--mycolor-secondary);
+}
+.mybg-secondary-light {
+    background-color: var(--mycolor-secondary-light);
+}
+.mytext-primary {
+    color: var(--mycolor-primary);
+}
+.mytext-secondary {
+    color: var(--mycolor-text);
+}
+
+.text-gradient {
+  background: linear-gradient(45deg, var(--mycolor-text-dark), var(--mycolor-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient {
+  background: linear-gradient(45deg, var(--mycolor-text-dark), var(--mycolor-primary)) !important;
+}
+
+
+
+.mybg-secondary-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--mycolor-secondary-light) 0%,
+    var(--mycolor-secondary) 50%,
+    var(--mycolor-secondary-dark) 100%
+  );
+}
+
+/* itens de lista */
+
+ul.custom-bullet li::marker {
+  font-size: 2em; /* Aumenta especificamente a bolinha (se suportado pelo navegador) */
+  color: var(--mycolor-secondary-dark); /* Ou qualquer cor que quiser */
+}
+
+.myshadownhover:hover {
+    transform: translateY(-0.2em);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* traço do titulo */
+.underline-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.underline-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--mycolor-primary), var(--mycolor-secondary));
+  border-radius: 4px;
+  animation: underlineGrow 1s ease-out forwards;
+}
+
+@keyframes underlineGrow {
+  from {
+    width: 0;
+    left: 0;
+    opacity: 0;
+  }
+  to {
+    width: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+
+
+.underline-left {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.underline-left::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--mycolor-primary), var(--mycolor-secondary));
+  border-radius: 4px;
+  animation: underlineGrowLeft 1s ease-out forwards;
+}
+
+@keyframes underlineGrowLeft {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 80px;
+    opacity: 1;
+  }
+}
+
+/* ------------ cards do inicio */
+
+/* Card base */
+.card-hover-gradient {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+
+/* Borda inferior animada */
+.card-hover-gradient::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--mycolor-primary), var(--mycolor-secondary), var(--mycolor-primary));
+  background-size: 200% 100%;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* Mostrar a borda ao passar o mouse */
+.card-hover-gradient:hover::after {
+  opacity: 1;
+  animation: gradientSlide 3s linear infinite;
+}
+
+/* Animação do gradiente */
+@keyframes gradientSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+
+/* ---------------------------- */
+
 .timeline {
   list-style: none;
   padding: 20px 0;
@@ -28,7 +296,7 @@
   width: 40px;
   height: 40px;
   line-height: 40px;
-  background-color: var(--bs-primary);
+  background-color: var(--mycolor-primary);
   color: white;
   text-align: center;
   border-radius: 50%;
