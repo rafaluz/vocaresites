@@ -13,7 +13,7 @@
     text-decoration: none;
   }
   .card:hover {
-    background-color: #198754;
+    background-color: rgb(19 111 254) !important;
     color: aliceblue;
   }
 </style>
@@ -23,7 +23,7 @@
 
 <h4>Bem-vindo {{ request.user.username }}.</h4>
 
-<a href="{% url 'orcamento_cadastrar' %}" class="btn btn-outline-success mt-3">Adicionar Orçamento</a>
+<a href="{% url 'orcamento_cadastrar' %}" class="btn btn-outline-primary mt-3">Adicionar Orçamento</a>
 
 
 

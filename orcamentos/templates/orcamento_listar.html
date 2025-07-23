@@ -30,7 +30,15 @@
         {% endfor %}
     {% endif %}
 
-<h1>Todos os Pedidos</h1>
+<!-- <h1>Todos os Pedidos</h1> -->
+ <div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Todos os Orçamentos</h1>
+  <div class="d-flex gap-2">
+    <a href="#" class="badge text-bg-info text-decoration-none filtro-status" data-status="recebido">Recebido</a>
+    <a href="#" class="badge text-bg-success text-decoration-none filtro-status" data-status="aceito">Aceito</a>
+  </div>
+</div>
+
 
 <div class="row">
   <table id='myTable' class="table table-striped">
@@ -64,7 +72,7 @@
           {% elif object.status == 'recusado' %}
           <span class="badge text-bg-danger w-100">{{ object.status }}</span>
           {% elif object.status == 'cancelado' %}
-          <span class="badge text-bg-warner w-100">{{ object.status }}</span>
+          <span class="badge text-bg-warning w-100">{{ object.status }}</span>
           {% endif %}
         </td>
         <td>
@@ -93,10 +101,26 @@
 
 </div>
 
-<script>
 
-</script>
 {% endblock content %}
+
+{% block script%}
+<script>
+  $(document).ready(function () {
+    const table = $('#myTable').DataTable();
+    const searchInput = $('#dt-search-0');
+
+    $('.filtro-status').on('click', function (e) {
+      e.preventDefault();
+      const status = $(this).data('status');
+
+      searchInput.val(status).trigger('input');  
+      // table.search(status).draw();
+    });
+  });
+</script>
+{% endblock script%}
+
 
 {{ block.super }}
 {{ form.media }}
