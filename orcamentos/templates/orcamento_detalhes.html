@@ -1,0 +1,92 @@
+{% extends 'base.html' %} {% load widget_tweaks %} {% block title %}Todos os
+Orçamentos{% endblock title %} {% block content %}
+
+<!-- breadcrumb -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb justify-content-start">
+    <li class="breadcrumb-item">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a href="{% url 'orcamento_listar' %}">Todos os Orçamentos</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">
+      Detalhes do Orçamento
+    </li>
+  </ol>
+</nav>
+
+<h1 class="mb-5">Detalhes do Orçamento {{ object.id }}</h1>
+
+<div class="row">
+  <div class="col-md-4 mb-3"><strong>Nome:</strong> {{ object.nome }}</div>
+  <div class="col-md-4 mb-3"><strong>Email:</strong> {{ object.email }}</div>
+  <div class="col-md-4 mb-3">
+    <strong>Telefone:</strong> {{ object.telefone|default:"Não informado" }}
+  </div>
+  <div class="col-md-12 mb-3">
+    <strong>Descrição:</strong>
+    <div class="border p-3 rounded bg-light">{{ object.descricao|safe }}</div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <strong>Data de Recebimento:</strong> {{ object.data_recebimento|date:"d/m/Y H:i" }}
+  </div>
+  <div class="col-md-4 mb-3">
+    <strong>Data de Entrega Desejada:</strong> 
+    {{object.data_entrega_desejada|date:"d/m/Y" }} {% if object.dias_para_entrega %} ({{ object.dias_para_entrega }} dias restantes) {% endif %}
+  </div>
+  {% if object.data_finalizacao %}
+  <div class="col-md-4 mb-3">
+    <strong>Data de Finalização:</strong> {{ object.data_finalizacao|date:"d/m/Y" }}
+  </div>
+  {% endif %}
+
+  <div class="col-md-4 mb-3">
+    <strong>Status:</strong>
+    <span
+      class="badge {% if object.status == 'recebido' %} bg-secondary {% elif object.status == 'aceito' %} bg-primary {% elif object.status == 'recusado' %} bg-danger {% elif object.status == 'finalizado' %} bg-success {% elif object.status == 'cancelado' %} bg-warning text-dark {% endif %}"
+      >{{ object.get_status_display }}</span
+    >
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <strong>Responsável:</strong>
+    {{ object.responsavel|default:"Não definido" }}
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <strong>Valor Cobrado:</strong>
+    R$ {{ object.valor_cobrado|floatformat:2|default:"Não definido" }}
+  </div>
+  <div class="col-md-4 mb-3">
+    <strong>Custo do Desenvolvedor:</strong>
+    R$ {{ object.custo_desenvolvedor|floatformat:2|default:"Não definido" }}
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <strong>Pagamento:</strong>
+    {% if object.pago %}
+    <i class="fas fa-check-circle text-success" title="Pago"></i> Pago {% else %} <i class="fas fa-times-circle text-danger" title="Não pago"></i> Pendente
+    {% endif %}
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <strong>Contrato:</strong>
+    {% if object.contrato %}
+    <a
+      href="{{ object.contrato.url }}"
+      target="_blank"
+      class="btn btn-outline-secondary btn-sm"
+    >
+      <i class="fas fa-file-contract"></i> Ver contrato
+    </a>
+    {% else %} Não anexado {% endif %}
+  </div>
+</div>
+
+<a href="{% url 'orcamento_listar' %}" class="btn btn-secondary mt-3">
+  <i class="fas fa-arrow-left"></i> Voltar
+</a>
+
+{% endblock content %}

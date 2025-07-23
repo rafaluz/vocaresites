@@ -4,6 +4,7 @@
 
 {% block content %}
 
+    <!-- breadcrumb -->
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb justify-content-start">
         <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
@@ -39,7 +40,7 @@
         <th scope="col">Telefone</th>
         <th scope="col">Recebimento</th>
         <th scope="col">Entrega Desejada</th>
-        <th scope="col">Responsavel</th>
+        <th scope="col">Pago</th>
         <th scope="col">Status</th>
         <th scope="col">Ações</th>
       </tr>
@@ -52,7 +53,7 @@
         <td>{{ object.data_recebimento|date:"d/m/Y H:i" }}</td>
         <td>{{ object.data_entrega_desejada|date:"d/m/Y" }} 
             ({{object.dias_para_entrega}} dias)</td>
-        <td>{% if object.responsavel %} {{ object.responsavel }} {% else %} N/A {% endif %}</td>
+        <td>{% if object.pago %} <i class="fas fa-check-circle text-success" title="Pago"></i>  {% else %} <i class="fas fa-times-circle text-danger" title="Não pago"></i>  {% endif %}</td>
         <td>
           {% if object.status == 'recebido' %}
           <span class="badge text-bg-info w-100">{{ object.status }}</span>
@@ -69,6 +70,10 @@
         <td>
 
           {% if request.user.is_staff %}
+          <a href="{% url 'orcamento_detalhes' object.id %}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip"
+            data-bs-title="Ver orçamento">
+            <i class="fa-solid fa-eye"></i>
+          </a>
           <a href="{% url 'orcamento_editar' object.id %}" class="btn btn-sm btn-outline-warning" data-bs-toggle="tooltip"
             data-bs-title="Edit">
             <i class="fa-solid fa-pen-to-square"></i>

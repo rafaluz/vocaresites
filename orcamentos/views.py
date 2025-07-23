@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
+from django.views.generic.detail import DetailView
 from django.views.generic import ListView
 from django.urls import reverse, reverse_lazy
 from django.contrib import messages
@@ -25,6 +26,10 @@ class CadastrarOrcamento(CreateView):
 class ListarOrcamento(ListView):
     model = SolicitacaoOrcamento
     template_name = 'orcamento_listar.html'
+
+class DetalhesOrcamento(DetailView):
+    model = SolicitacaoOrcamento
+    template_name = 'orcamento_detalhes.html'
 
 class EditarOrcamento(UpdateView):
     model = SolicitacaoOrcamento

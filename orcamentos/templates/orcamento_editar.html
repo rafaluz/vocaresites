@@ -4,8 +4,16 @@
 {% block title %} Editar Pedido {% endblock title %}
 
 {% block content %}
+<!-- breadcrumb -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb justify-content-start">
+    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+    <li class="breadcrumb-item" aria-current="page"><a href="{% url 'orcamento_listar' %}">Todos os Orçamentos</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Editar Orçamento</li>
+    </ol>
+</nav>
 
-<h1 class="mb-5">Editar Pedido</h1>
+<h1 class="mb-5">Editar Pedido {{ object.id }} </h1>
 
 
 <form action="." method="post" enctype="multipart/form-data">{% csrf_token %}
@@ -29,7 +37,7 @@
             <label class="control-label">{{ field.label }}</label>
             {{ field|add_class:"form-control input-md" }}
         </div>
-        
+
         {% elif field.name == 'pago' %}
         <div class="form-group col-md-6 form-check form-switch mt-4">
             {{ field|add_class:"form-check-input" }}
