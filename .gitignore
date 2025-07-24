@@ -45,3 +45,8 @@ node_modules/
 package-lock.json
 dist/
 build/
+
+# Ignora volume de dados do PostgreSQL, se estiver usando bind-mount
+/data/
+/data/db/
+/postgres_data/
