@@ -5,9 +5,14 @@ __pycache__/
 
 # Virtual environment
 venv/
+# arquivos sensiveis
 .env/
 .env
-.env.*  # caso use .env.dev, .env.prod
+.env.production
+.env.local
+.env.*  
+# Permitir o modelo de exemplo
+!.env.example
 
 # Django stuff
 *.log
