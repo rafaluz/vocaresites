@@ -39,14 +39,16 @@
       data-bs-theme="light"
     >
       <div class="container">
-        <img
-          src="{% static 'img/logovocaresites.avif' %}"
-          alt="Logo"
-          width="30"
-          height="24"
-          class="d-inline-block align-text-top"
-        />
-        <a class="navbar-brand" href="#">ocare<strong>Sites</strong></a>
+        <div>
+          <img
+            src="{% static 'img/logovocaresites.avif' %}"
+            alt="Logo"
+            width="30"
+            height="24"
+            class="d-inline-block align-text-top"
+          />
+          <a class="navbar-brand" href="#">ocare<strong>Sites</strong></a>
+        </div>
         <button
           class="navbar-toggler"
           type="button"
@@ -73,9 +75,7 @@
               <a class="nav-link" href="#duvidas">Dúvidas</a>
             </li>
           </ul>
-          <a class="btn btn-primary ms-auto" href="#orcamento"
-            >Faça um Orçamento</a
-          >
+          <a class="btn btn-primary ms-auto" href="#orcamento">Solicite um Site</a>
         </div>
       </div>
     </nav>
@@ -196,22 +196,12 @@
                   Soluções sob medida para sua marca
                 </h2>
                 <p>
-                  Oferecemos serviços completos para levar sua presença digital
-                  a outro nível. Desde o planejamento até a entrega, focamos em
-                  criar sites que comunicam bem, geram credibilidade e ajudam
-                  seu negócio a crescer.
-                </p>
-
-                <p>
-                  Trabalhamos com WordPress, HTML/CSS e soluções de e-commerce
-                  para entregar exatamente o que você precisa.
+                  Criamos sites profissionais que fortalecem sua presença digital, geram credibilidade e impulsionam seu negócio. Atuamos do planejamento à entrega, com foco em WordPress e soluções de e-commerce sob medida.
                 </p>
               </div>
 
               <div>
-                <a href="#orcamento" class="btn btn-outline-primary"
-                  >Solicite seu projeto</a
-                >
+                <a href="#orcamento" class="btn btn-lg btn-outline-primary">Solicite seu projeto</a>
               </div>
             </div>
 
@@ -224,7 +214,7 @@
                     <i class="fas fa-laptop-code fa-2x mytext-primary mb-3"></i>
                     <h5 class="fw-bold">Sites Profissionais</h5>
                     <p>
-                      Criação de sites institucionais, portfólios e landing
+                      Criação de sites institucionais, portfólios, blogs e landing
                       pages com design moderno e responsivo.
                     </p>
                   </div>
@@ -514,8 +504,8 @@
 
           <div class="row">
             <!-- esquerda: timeline -->
-            <h3 class="mytext-primary">Como Funciona</h3>
             <div class="col-lg-5 pe-lg-5">
+              <h3 class="mytext-primary">Como Funciona</h3>
               <ul class="timeline">
                 <li>
                   <div class="timeline-badge">1</div>
@@ -566,136 +556,139 @@
             </div>
 
             <!-- Formulário -->
-            <div class="col-lg-7 p-3 p-md-5 shadow rounded-3 bg-white">
-              <!-- ----------------------------- -->
-              <!-- exibindo messages do django -->
-              {% if messages %}
-                  {% for message in messages %}
-                      {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
-                          <div class="alert alert-success alert-dismissible fade show" role="alert">
-                              {{ message }}
-                              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                          </div>
-                      {% endif %}
-                      {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
-                          <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                              {{ message }}
-                              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                          </div>
-                      {% endif %}
-                  {% endfor %}
-              {% endif %}
-              <!-- ----------------------------- -->
-              <form method="post" action="{% url 'index' %}" class="" id="orcamentoForm">
-                {% csrf_token %}
-
-                <!-- Nome -->
-                <div class="input-group mb-3">
-                  <span class="input-group-text"
-                    ><i class="fas fa-user"></i
-                  ></span>
-                  <input
-                    type="text"
-                    id="id_nome"
-                    class="form-control py-3"
-                    name="nome"
-                    placeholder="Seu nome"
-                    required
-                  />
-                </div>
-
-                <!-- Email -->
-                <div class="input-group mb-3">
-                  <span class="input-group-text"
-                    ><i class="fas fa-envelope"></i
-                  ></span>
-                  <input
-                    type="email"
-                    id="id_email"
-                    class="form-control py-3"
-                    name="email"
-                    placeholder="Seu email"
-                    required
-                  />
-                </div>
-
-                <!-- Telefone -->
-                <div class="input-group mb-3">
-                  <span class="input-group-text py-3"
-                    ><i class="fas fa-phone"></i
-                  ></span>
-                  <input
-                    type="text"
-                    id="id_telefone"
-                    class="form-control"
-                    name="telefone"
-                    placeholder="Telefone com DDD"
-                    required
-                  />
-                </div>
-
-                <!-- Data e Orçamento -->
-                <div class="row">
-                  <div class="col-md-12">
-                    <label for="id_data_entrega_desejada" class="form-label"
-                      >Data de Entrega Desejada</label
-                    >
-                    <div class="input-group mb-3">
-                      <span class="input-group-text"
-                        ><i class="fas fa-calendar-alt"></i
-                      ></span>
-                      <input
-                        type="date"
-                        id="id_data_entrega_desejada"
-                        class="form-control py-3"
-                        name="data_entrega_desejada"
-                        placeholder="Data de entrega desejada"
-                        min="{{ today }}"
-                        max="2030-12-31"
-                        required
-                      />
-                    </div>
+            <div class="col-lg-7">
+              <h3 class="mytext-primary">Preencha o formulário e comece seu projeto</h3>
+              <div class="p-3 p-md-5 shadow rounded-3 bg-white">
+                <!-- ----------------------------- -->
+                <!-- exibindo messages do django -->
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endif %}
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                <!-- ----------------------------- -->
+                <form method="post" action="{% url 'index' %}" class="" id="orcamentoForm">
+                  {% csrf_token %}
+  
+                  <!-- Nome -->
+                  <div class="input-group mb-3">
+                    <span class="input-group-text"
+                      ><i class="fas fa-user"></i
+                    ></span>
+                    <input
+                      type="text"
+                      id="id_nome"
+                      class="form-control py-3"
+                      name="nome"
+                      placeholder="Seu nome"
+                      required
+                    />
                   </div>
-                  <!-- orçamento estimado, removi -->
-                  <!-- <div class="col-md-6">
-                    <label for="id_orcamento_estimado" class="form-label"
-                      >Orçamento Estimado (opcional)</label
-                    >
-                    <div class="input-group mb-3">
-                      <span class="input-group-text"
-                        ><i class="fas fa-coins"></i
-                      ></span>
-                      <input
-                        type="number"
-                        id="id_orcamento_estimado"
-                        class="form-control py-3"
-                        name="orcamento_estimado"
-                        placeholder="R$ 0,00"
-                      />
+  
+                  <!-- Email -->
+                  <div class="input-group mb-3">
+                    <span class="input-group-text"
+                      ><i class="fas fa-envelope"></i
+                    ></span>
+                    <input
+                      type="email"
+                      id="id_email"
+                      class="form-control py-3"
+                      name="email"
+                      placeholder="Seu email"
+                      required
+                    />
+                  </div>
+  
+                  <!-- Telefone -->
+                  <div class="input-group mb-3">
+                    <span class="input-group-text py-3"
+                      ><i class="fas fa-phone"></i
+                    ></span>
+                    <input
+                      type="text"
+                      id="id_telefone"
+                      class="form-control"
+                      name="telefone"
+                      placeholder="Telefone com DDD"
+                      required
+                    />
+                  </div>
+  
+                  <!-- Data e Orçamento -->
+                  <div class="row">
+                    <div class="col-md-12">
+                      <label for="id_data_entrega_desejada" class="form-label"
+                        >Data de Entrega Desejada</label
+                      >
+                      <div class="input-group mb-3">
+                        <span class="input-group-text"
+                          ><i class="fas fa-calendar-alt"></i
+                        ></span>
+                        <input
+                          type="date"
+                          id="id_data_entrega_desejada"
+                          class="form-control py-3"
+                          name="data_entrega_desejada"
+                          placeholder="Data de entrega desejada"
+                          min="{{ today }}"
+                          max="2030-12-31"
+                          required
+                        />
+                      </div>
                     </div>
-                  </div> -->
-                </div>
-
-                <!-- Descrição com Summernote -->
-                <div class="mb-4">
-                  <label for="id_descricao" class="form-label"
-                    >Descreva seu projeto com detalhes...</label
-                  >
-                  <textarea
-                    id="id_descricao"
-                    class="form-control summernote"
-                    name="descricao"
-                    placeholder="Descreva seu projeto com detalhes..."
-                  ></textarea>
-                </div>
-
-                <!-- Botão -->
-                <div class="text-center">
-                  <button type="submit" class="btn btn-lg btn-primary px-5">
-                    Enviar Solicitação
-                  </button>
-                </div>
-              </form>
+                    <!-- orçamento estimado, removi -->
+                    <!-- <div class="col-md-6">
+                      <label for="id_orcamento_estimado" class="form-label"
+                        >Orçamento Estimado (opcional)</label
+                      >
+                      <div class="input-group mb-3">
+                        <span class="input-group-text"
+                          ><i class="fas fa-coins"></i
+                        ></span>
+                        <input
+                          type="number"
+                          id="id_orcamento_estimado"
+                          class="form-control py-3"
+                          name="orcamento_estimado"
+                          placeholder="R$ 0,00"
+                        />
+                      </div>
+                    </div> -->
+                  </div>
+  
+                  <!-- Descrição com Summernote -->
+                  <div class="mb-4">
+                    <label for="id_descricao" class="form-label"
+                      >Descreva seu projeto com detalhes...</label
+                    >
+                    <textarea
+                      id="id_descricao"
+                      class="form-control summernote"
+                      name="descricao"
+                      placeholder="Descreva seu projeto com detalhes..."
+                    ></textarea>
+                  </div>
+  
+                  <!-- Botão -->
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-lg btn-primary px-5">
+                      Enviar Solicitação
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -1016,7 +1009,7 @@
         distance: "40px",
         origin: "bottom",
         easing: "ease-in-out",
-        reset: true, // true se quiser que a animação se repita ao rolar para cima
+        reset: false, // true se quiser que a animação se repita ao rolar para cima
         interval: 100, // tempo entre elementos se forem vários
       });
     </script>
