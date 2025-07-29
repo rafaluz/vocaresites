@@ -4,6 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Criação de sites profissionais com WordPress, Elementor e WooCommerce. Peça seu orçamento e leve sua presença digital a outro nível com a Vocare Sites.">
     <title>Vocare Sites</title>
 
     <!-- favicon -->
@@ -18,15 +19,18 @@
       rel="stylesheet"
       integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
       crossorigin="anonymous"
+      media="print" onload="this.media='all'"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      media="print" onload="this.media='all'"
     />
     <!-- CSS do Summernote (CDN) -->
     <link
       href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css"
       rel="stylesheet"
+      media="print" onload="this.media='all'"
     />
 
     <!-- meu css / timeline -->
@@ -42,12 +46,12 @@
         <div>
           <img
             src="{% static 'img/logovocaresites.avif' %}"
-            alt="Logo"
+            alt="Logo da vocare sites"
             width="30"
             height="24"
-            class="d-inline-block align-text-top"
+            class="d-inline-block align-text-top me-3"
           />
-          <a class="navbar-brand" href="#">ocare<strong>Sites</strong></a>
+          <a class="navbar-brand text-gradient" href="#"><strong>Vocare Sites</strong></a>
         </div>
         <button
           class="navbar-toggler"
@@ -115,8 +119,9 @@
             <div class="col-lg-6">
               <img
                 src="{% static 'img/pessoacomnotebook3.webp' %}"
-                alt=""
+                alt="Profissionais desenvolvendo sites com WordPress, Elementor e WooCommerce"
                 class="img-fluid"
+                fetchpriority="high"
               />
             </div>
           </div>
@@ -285,6 +290,7 @@
                   type="button"
                   data-bs-target="#carouselClientes"
                   data-bs-slide="prev"
+                  aria-label="Slide anterior"
                 >
                   <i class="fas fa-chevron-left"></i>
                 </button>
@@ -293,6 +299,7 @@
                   type="button"
                   data-bs-target="#carouselClientes"
                   data-bs-slide="next"
+                  aria-label="Slide posterior"
                 >
                   <i class="fas fa-chevron-right"></i>
                 </button>
@@ -324,10 +331,11 @@
                           <div class="d-flex align-items-center mt-3">
                             <img
                               src="{% static 'img/clientes/joana.avif' %}"
-                              alt="Foto"
+                              alt="Cliente Joana"
                               class="rounded-circle me-2"
                               width="40"
                               height="40"
+                              loading="lazy"
                             />
                             <div>
                               <strong>Joana Silva</strong><br />
@@ -349,10 +357,11 @@
                           <div class="d-flex align-items-center mt-3">
                             <img
                               src="{% static 'img/clientes/lucas.avif' %}"
-                              alt="Foto"
+                              alt="Cliente Lucas"
                               class="rounded-circle me-2"
                               width="40"
                               height="40"
+                              loading="lazy"
                             />
                             <div>
                               <strong>Lucas Ferreira</strong><br />
@@ -380,10 +389,11 @@
                           <div class="d-flex align-items-center mt-3">
                             <img
                               src="{% static 'img/clientes/maria.avif' %}"
-                              alt="Foto"
+                              alt="Cliente Maria"
                               class="rounded-circle me-2"
                               width="40"
                               height="40"
+                              loading="lazy"
                             />
                             <div>
                               <strong>Maria Iracir</strong><br />
@@ -406,10 +416,11 @@
                           <div class="d-flex align-items-center mt-3">
                             <img
                               src="{% static 'img/clientes/evandro.avif' %}"
-                              alt="Foto"
+                              alt="Cliente Evandro"
                               class="rounded-circle me-2"
                               width="40"
                               height="40"
+                              loading="lazy"
                             />
                             <div>
                               <strong>Evandro Santos</strong><br />
@@ -466,7 +477,8 @@
                   <img
                     src="{% static 'img/img1.avif' %}"
                     class="img-fluid rounded object-fit-cover h-100"
-                    alt="Imagem 1"
+                    alt="profissionais trabalhando na vocare sites"
+                    loading="lazy"
                   />
                 </div>
 
@@ -475,12 +487,14 @@
                   <img
                     src="{% static 'img/img5.avif' %}"
                     class="img-fluid rounded object-fit-cover h-100 reveal"
-                    alt="Imagem 2"
+                    alt="Cliente feliz com o seu site"
+                    loading="lazy"
                   />
                   <img
                     src="{% static 'img/img6.avif' %}"
                     class="img-fluid rounded object-fit-cover h-100 reveal"
-                    alt="Imagem 3"
+                    alt="Cliente e profissional conversando sobre o site"
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -648,24 +662,6 @@
                         />
                       </div>
                     </div>
-                    <!-- orçamento estimado, removi -->
-                    <!-- <div class="col-md-6">
-                      <label for="id_orcamento_estimado" class="form-label"
-                        >Orçamento Estimado (opcional)</label
-                      >
-                      <div class="input-group mb-3">
-                        <span class="input-group-text"
-                          ><i class="fas fa-coins"></i
-                        ></span>
-                        <input
-                          type="number"
-                          id="id_orcamento_estimado"
-                          class="form-control py-3"
-                          name="orcamento_estimado"
-                          placeholder="R$ 0,00"
-                        />
-                      </div>
-                    </div> -->
                   </div>
   
                   <!-- Descrição com Summernote -->
@@ -709,7 +705,7 @@
 
               <!-- Card: E-mail -->
               <a
-                href="mailto:rafaluzaraujo@gmail.com"
+                href="mailto:contato@vocareia.com.br"
                 class="text-decoration-none"
               >
                 <div class="card mb-3 shadow-sm">
@@ -717,7 +713,7 @@
                     <i class="fas fa-envelope fa-2x mytext-primary me-3"></i>
                     <div class="text-start">
                       <h6 class="mb-0 text-dark">E-mail</h6>
-                      <p class="mb-0 text-muted">rafaluzaraujo@gmail.com</p>
+                      <p class="mb-0 text-muted">contato@vocareia.com.br</p>
                     </div>
                   </div>
                 </div>
@@ -725,7 +721,7 @@
 
               <!-- Card: WhatsApp -->
               <a
-                href="https://wa.me/5589999162266"
+                href="https://wa.me/5589999162266?text=Olá!+Tenho+uma+dúvida"
                 target="_blank"
                 class="text-decoration-none"
               >
@@ -904,8 +900,9 @@
                 src="{% static 'img/logovocaresites.avif' %}"
                 class="rounded-circle mb-2"
                 width="60"
-                height="40"
-                alt="Logo"
+                height="48"
+                alt="Logo da vocare sites"
+                loading="lazy"
               />
               <h5 class="fw-bold">Vocare Sites</h5>
               <p class="small">Transformando ideias em presença digital.</p>
@@ -916,19 +913,22 @@
                   href="https://www.instagram.com"
                   target="_blank"
                   class="btn btn-outline-light btn-sm rounded-circle"
+                  aria-label="Instagram"
                 >
                   <i class="fab fa-instagram"></i>
                 </a>
                 <a
-                  href="https://wa.me/5589999162266"
+                  href="https://wa.me/5589999162266?text=Olá!+Preciso+de+um+site"
                   target="_blank"
                   class="btn btn-outline-light btn-sm rounded-circle"
+                  aria-label="WhatsApp"
                 >
                   <i class="fab fa-whatsapp"></i>
                 </a>
                 <a
-                  href="mailto:rafaluzaraujo@gmail.com"
+                  href="mailto:contato@vocareia.com.br"
                   class="btn btn-outline-light btn-sm rounded-circle"
+                  aria-label="E-mail para rafaluzaraujo@gmail.com"
                 >
                   <i class="fas fa-envelope"></i>
                 </a>
