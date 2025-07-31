@@ -1,0 +1,559 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modelos de Sites</title>
+
+    <!-- favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'img/favicon/favicon-96x96.png' %}"
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="{% static 'img/favicon/favicon.svg' %}"
+    />
+    <link rel="shortcut icon" href="{% static 'img/favicon/favicon.ico' %}" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="{% static 'img/favicon/apple-touch-icon.png' %}"
+    />
+    <link rel="manifest" href="{% static 'img/favicon/site.webmanifest' %}" />
+
+    <!-- bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <!-- fontawesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <style>
+      :root {
+        /* My Colors */
+        --mycolor-primary: #1c80ee;
+        --mycolor-bg-primary: #10324f;
+        --mycolor-secondary: #bfd5e9;
+        --mycolor-secondary-light: #e8f1f9;
+        --mycolor-secondary-dark: #7ba3c2;
+        --mycolor-text-dark: #0a314d;
+        --mycolor-text: #93adc5;
+
+        --font-title: "Poppins", sans-serif;
+        --font-body: "Open Sans", sans-serif;
+      }
+
+      .mybg-primary {
+        background-color: var(--mycolor-primary);
+      }
+      .mybg-secondary {
+        background-color: var(--mycolor-secondary);
+      }
+      .mybg-secondary-light {
+        background-color: var(--mycolor-secondary-light);
+      }
+      .mytext-primary {
+        color: var(--mycolor-primary);
+      }
+      .mytext-secondary {
+        color: var(--mycolor-text);
+      }
+
+      .text-gradient {
+        background: linear-gradient(
+          45deg,
+          var(--mycolor-text-dark),
+          var(--mycolor-primary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .bg-gradient {
+        background: linear-gradient(
+          45deg,
+          var(--mycolor-text-dark),
+          var(--mycolor-primary)
+        ) !important;
+      }
+
+      .mybg-secondary-gradient {
+        background: linear-gradient(
+          90deg,
+          var(--mycolor-secondary-light) 0%,
+          var(--mycolor-secondary) 50%,
+          var(--mycolor-secondary-dark) 100%
+        );
+      }
+
+      /* Imagem escurecida */
+      .imagem-preview {
+        filter: brightness(90%);
+        transition: filter 0.3s ease;
+      }
+
+      .card:hover .imagem-preview {
+        filter: brightness(100%);
+      }
+
+      .card {
+        position: relative;
+        border: 4px solid white;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .card:hover {
+        border-color: var(--mycolor-primary);
+      }
+
+      /* Brilho animado ao redor da borda */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        width: calc(100% + 4px);
+        height: calc(100% + 4px);
+        background: linear-gradient(
+          120deg,
+          white,
+          var(--mycolor-primary),
+          white
+        );
+        background-size: 300% 300%;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        animation: shineLoop 2s linear infinite;
+        border-radius: 10px;
+        pointer-events: none;
+      }
+
+      .card:hover::before {
+        opacity: 0.3;
+      }
+
+      /* Conteúdo do card deve ficar acima do brilho */
+      .card > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      @keyframes shineLoop {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body class="mybg-secondary-gradient">
+    <!-- ---------------------- navbar ----------------------------- -->
+    <nav
+      class="navbar navbar-expand-lg mybg-secondary-gradient mytext-primary"
+      data-bs-theme="light"
+    >
+      <div class="container">
+        <div>
+          <img
+            src="{% static 'img/logovocaresites.avif' %}"
+            alt="Logo da vocare sites"
+            width="30"
+            height="24"
+            class="d-inline-block align-text-top me-3"
+          />
+          <a class="navbar-brand text-gradient" href="#"
+            ><strong>Vocare Sites</strong></a
+          >
+        </div>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <a
+            class="btn btn-primary ms-auto"
+            href="https://wa.me/5589999162266?text=Olá!+Escolhi+o+modelo"
+            target="_blank"
+            >Fale Conosco</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- ---------------- section modelos ----------------------- -->
+    <section class="container py-5">
+      <h1 class="text-center text-gradient">Modelos Disponíveis</h1>
+      <p class="text-center">
+        Escolha um ou mais modelos abaixo — ou combine seções de diferentes
+        modelos. <br />
+        Copie o nome e nos envie no WhatsApp para personalizarmos seu site do
+        seu jeito!
+      </p>
+      <!-- Botão de ajuda -->
+      <p class="text-center mb-5">
+        <a
+          class="btn btn-outline-secondary"
+          data-bs-toggle="modal"
+          data-bs-target="#modalCategorias"
+        >
+          Dúvida sobre as categorias de página?
+        </a>
+      </p>
+
+      <!-- Modal de ajuda -->
+      <div
+        class="modal fade"
+        id="modalCategorias"
+        tabindex="-1"
+        aria-labelledby="modalCategoriasLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalCategoriasLabel">
+                Tipos de Páginas
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fechar"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <ul class="list-group">
+                <li class="list-group-item">
+                  <strong>Página de Produto:</strong> Apresenta e vende um único
+                  produto.
+                </li>
+                <li class="list-group-item">
+                  <strong>VSL:</strong> Página com vídeo de vendas e botão de
+                  ação.
+                </li>
+                <li class="list-group-item">
+                  <strong>Captura de Leads:</strong> Coleta contatos como nome,
+                  e-mail ou WhatsApp.
+                </li>
+                <li class="list-group-item">
+                  <strong>Advertorial:</strong> Página estilo blog/notícia para
+                  convencer antes da venda.
+                </li>
+                <li class="list-group-item">
+                  <strong>Institucional:</strong> Apresenta empresa ou
+                  profissional com serviços e contato.
+                </li>
+                <li class="list-group-item">
+                  <strong>Portfólio:</strong> Mostra trabalhos ou projetos com
+                  destaque visual.
+                </li>
+                <li class="list-group-item">
+                  <strong>Evento:</strong> Divulga e converte participantes de
+                  eventos e workshops.
+                </li>
+                <li class="list-group-item">
+                  <strong>Serviço:</strong> Vende serviços específicos com foco
+                  no agendamento.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ----- form de busca ------ -->
+      <form id="form-filtro" class="row g-3 mb-4">
+        <div class="col-md-6">
+          <input
+            type="text"
+            id="filtro-nome"
+            class="form-control"
+            placeholder="Digite o nome do modelo"
+          />
+        </div>
+        <div class="col-md-4">
+          <select id="filtro-categoria" class="form-select">
+            <option value="">Todas as categorias</option>
+            {% for cat in categorias %}
+            <option value="{{ cat|lower }}">{{ cat|capfirst }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+      </form>
+
+      <!-- listagem dos modelos -->
+      <div class="row">
+        {% for modelo in modelos %}
+        <div class="col-lg-3 col-md-4 gy-4">
+          <div
+            class="card shadow"
+            data-nome="{{ modelo.nome|lower }}"
+            data-categoria="{{ modelo.categoria|lower }}"
+          >
+            <div class="card-body">
+              <h5 class="card-title">{{ modelo.nome }}</h5>
+              <p class="card-text">{{ modelo.categoria }}</p>
+            </div>
+            <img
+              src="{% static modelo.caminho %}"
+              class="img-fluid imagem-preview"
+              alt="{{ modelo.nome }}"
+              style="
+                height: 300px;
+                object-fit: cover;
+                cursor: pointer;
+                object-position: top;
+              "
+              data-bs-toggle="modal"
+              data-bs-target="#modelo{{modelo.id}}"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Modal de cada site -->
+        <div
+          class="modal fade"
+          id="modelo{{modelo.id}}"
+          tabindex="-1"
+          aria-labelledby="exampleModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">
+                  {{ modelo.nome }}
+                </h1>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <img
+                  src="{% static modelo.caminho %}"
+                  class="img-fluid w-100"
+                  alt="{{ modelo.nome }}"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modal-imagem"
+                  loading="lazy"
+                />
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Fechar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <button
+      type="button"
+      id="btn-topo"
+      class="btn btn-primary position-fixed"
+      style="bottom: 20px; right: 20px; display: none; z-index: 1000"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ---------------------------- rodapé --------------------------- -->
+    <footer class="text-white pt-5 pb-3 bg-gradient">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <!-- Coluna 1: Logo + redes sociais -->
+          <div class="col-md-6 mb-4">
+            <img
+              src="{% static 'img/logovocaresites.avif' %}"
+              class="rounded-circle mb-2"
+              width="60"
+              height="48"
+              alt="Logo da vocare sites"
+              loading="lazy"
+            />
+
+            <h5 class="fw-bold">Vocare Sites</h5>
+            <p class="small">Transformando ideias em presença digital.</p>
+            <div
+              class="d-flex justify-content-center justify-content-md-start gap-2 mt-3"
+            >
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                class="btn btn-outline-light btn-sm rounded-circle"
+                aria-label="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="https://wa.me/5589999162266?text=Olá!+Preciso+de+um+site"
+                target="_blank"
+                class="btn btn-outline-light btn-sm rounded-circle"
+                aria-label="WhatsApp"
+              >
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a
+                href="mailto:contato@vocareia.com.br"
+                class="btn btn-outline-light btn-sm rounded-circle"
+                aria-label="E-mail para rafaluzaraujo@gmail.com"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Nossos serviços -->
+          <div class="col-md-2 mb-4">
+            <h6 class="fw-bold mb-3">Nossos Serviços</h6>
+            <p class="mb-1">Landing Pages</p>
+            <p class="mb-1">Sites Institucionais</p>
+            <p class="mb-1">Blogs Profissionais</p>
+            <p class="mb-1">Lojas Virtuais</p>
+          </div>
+
+          <!-- Coluna 3: Área administrativa -->
+          <div class="col-md-2 mb-4">
+            <h6 class="fw-bold mb-3">Área Administrativa</h6>
+            <a href="{% url 'login' %}" class="text-white text-decoration-none"
+              >Entrar</a
+            >
+          </div>
+
+          <!-- Coluna 4: Ajuda -->
+          <div class="col-md-2 mb-4">
+            <h6 class="fw-bold mb-3">Ajuda</h6>
+            <p class="mb-2">
+              <a
+                href="https://wa.me/5589999162266?text=Olá!+Preciso+de+suporte+técnico"
+                target="_blank"
+                class="text-white text-decoration-none"
+              >
+                Suporte
+              </a>
+            </p>
+            <p>
+              <a
+                href="https://wa.me/5589999162266?text=Olá!+Gostaria+de+falar+com+a+equipe+da+Vocare+Sites"
+                target="_blank"
+                class="text-white text-decoration-none"
+              >
+                Fale com a gente
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Linha separadora e copyright -->
+        <hr class="border-light" />
+        <div class="text-center small">
+          © Copyright {{ now|date:"Y" }} <strong>Vocare Sites</strong>. Todos os
+          direitos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <!-- bootstrap js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- modal personalizado -->
+
+    <!-- filtro de busca -->
+    <script>
+      const form = document.getElementById("form-filtro");
+      const nomeInput = document.getElementById("filtro-nome");
+      const categoriaSelect = document.getElementById("filtro-categoria");
+      const cards = document.querySelectorAll(".card");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nomeFiltro = nomeInput.value.trim().toLowerCase();
+        const categoriaFiltro = categoriaSelect.value;
+
+        cards.forEach((card) => {
+          const nome = card.dataset.nome;
+          const categoria = card.dataset.categoria;
+
+          const nomeCombina = nome.includes(nomeFiltro);
+          const categoriaCombina =
+            categoriaFiltro === "" || categoria === categoriaFiltro;
+
+          if (nomeCombina && categoriaCombina) {
+            card.parentElement.style.display = "block"; // mostra o col
+          } else {
+            card.parentElement.style.display = "none"; // esconde o col
+          }
+        });
+      });
+    </script>
+
+    <script>
+      const btnTopo = document.getElementById("btn-topo");
+
+      window.addEventListener("scroll", () => {
+        // Exibe o botão a partir de 400px de rolagem
+        if (window.scrollY > 400) {
+          btnTopo.style.display = "block";
+        } else {
+          btnTopo.style.display = "none";
+        }
+      });
+
+      btnTopo.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
