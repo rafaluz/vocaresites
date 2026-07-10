@@ -1,33 +1,17 @@
 {% load static %}
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Criação de sites profissionais com WordPress, Elementor e WooCommerce. Peça seu orçamento e leve sua presença digital a outro nível com a Vocare Sites."
-    />
+    <meta name="description" content="Criação de sites profissionais com WordPress, Elementor e WooCommerce. Peça seu orçamento e leve sua presença digital a outro nível com a Vocare Sites.">
     <title>Vocare Sites</title>
 
     <!-- favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="{% static 'img/favicon/favicon-96x96.png' %}"
-      sizes="96x96"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="{% static 'img/favicon/favicon.svg' %}"
-    />
+    <link rel="icon" type="image/png" href="{% static 'img/favicon/favicon-96x96.png' %}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon/favicon.svg' %}" />
     <link rel="shortcut icon" href="{% static 'img/favicon/favicon.ico' %}" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="{% static 'img/favicon/apple-touch-icon.png' %}"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/favicon/apple-touch-icon.png' %}" />
     <link rel="manifest" href="{% static 'img/favicon/site.webmanifest' %}" />
 
     <!-- bootstrap -->
@@ -36,22 +20,19 @@
       rel="stylesheet"
       integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
       crossorigin="anonymous"
-      media="print"
-      onload="this.media = 'all'"
+      media="print" onload="this.media='all'"
     />
     <!-- fontawesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      media="print"
-      onload="this.media = 'all'"
+      media="print" onload="this.media='all'"
     />
     <!-- CSS do Summernote (CDN) -->
     <link
       href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css"
       rel="stylesheet"
-      media="print"
-      onload="this.media = 'all'"
+      media="print" onload="this.media='all'"
     />
 
     <!-- meu css / timeline -->
@@ -72,9 +53,7 @@
             height="24"
             class="d-inline-block align-text-top me-3"
           />
-          <a class="navbar-brand text-gradient" href="#"
-            ><strong>Vocare Sites</strong></a
-          >
+          <a class="navbar-brand text-gradient" href="#"><strong>Vocare Sites</strong></a>
         </div>
         <button
           class="navbar-toggler"
@@ -102,9 +81,7 @@
               <a class="nav-link" href="#duvidas">Dúvidas</a>
             </li>
           </ul>
-          <a class="btn btn-primary ms-auto" href="#orcamento"
-            >Solicite um Site</a
-          >
+          <a class="btn btn-primary ms-auto" href="#orcamento">Solicite um Site</a>
         </div>
       </div>
     </nav>
@@ -226,17 +203,12 @@
                   Soluções sob medida para sua marca
                 </h2>
                 <p>
-                  Criamos sites profissionais que fortalecem sua presença
-                  digital, geram credibilidade e impulsionam seu negócio.
-                  Atuamos do planejamento à entrega, com foco em WordPress e
-                  soluções de e-commerce sob medida.
+                  Criamos sites profissionais que fortalecem sua presença digital, geram credibilidade e impulsionam seu negócio. Atuamos do planejamento à entrega, com foco em WordPress e soluções de e-commerce sob medida.
                 </p>
               </div>
 
               <div>
-                <a href="#orcamento" class="btn btn-lg btn-outline-primary"
-                  >Solicite seu projeto</a
-                >
+                <a href="#orcamento" class="btn btn-lg btn-outline-primary">Solicite seu projeto</a>
               </div>
             </div>
 
@@ -249,8 +221,8 @@
                     <i class="fas fa-laptop-code fa-2x mytext-primary mb-3"></i>
                     <h5 class="fw-bold">Sites Profissionais</h5>
                     <p>
-                      Criação de sites institucionais, portfólios, blogs e
-                      landing pages com design moderno e responsivo.
+                      Criação de sites institucionais, portfólios, blogs e landing
+                      pages com design moderno e responsivo.
                     </p>
                   </div>
                 </div>
@@ -601,50 +573,30 @@
 
             <!-- Formulário -->
             <div class="col-lg-7">
-              <h3 class="mytext-primary">
-                Preencha o formulário e comece seu projeto
-              </h3>
+              <h3 class="mytext-primary">Preencha o formulário e comece seu projeto</h3>
               <div class="p-3 p-md-5 shadow rounded-3 bg-white">
                 <!-- ----------------------------- -->
                 <!-- exibindo messages do django -->
-                {% if messages %} {% for message in messages %} {% if
-                message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
-                <div
-                  class="alert alert-success alert-dismissible fade show"
-                  role="alert"
-                >
-                  {{ message }}
-                  <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Close"
-                  ></button>
-                </div>
-                {% endif %} {% if message.level ==
-                DEFAULT_MESSAGE_LEVELS.WARNING %}
-                <div
-                  class="alert alert-danger alert-dismissible fade show"
-                  role="alert"
-                >
-                  {{ message }}
-                  <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Close"
-                  ></button>
-                </div>
-                {% endif %} {% endfor %} {% endif %}
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endif %}
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
                 <!-- ----------------------------- -->
-                <form
-                  method="post"
-                  action="{% url 'index' %}"
-                  class=""
-                  id="orcamentoForm"
-                >
+                <form method="post" action="{% url 'index' %}" class="" id="orcamentoForm">
                   {% csrf_token %}
-
+  
                   <!-- Nome -->
                   <div class="input-group mb-3">
                     <span class="input-group-text"
@@ -659,7 +611,7 @@
                       required
                     />
                   </div>
-
+  
                   <!-- Email -->
                   <div class="input-group mb-3">
                     <span class="input-group-text"
@@ -674,7 +626,7 @@
                       required
                     />
                   </div>
-
+  
                   <!-- Telefone -->
                   <div class="input-group mb-3">
                     <span class="input-group-text py-3"
@@ -689,7 +641,7 @@
                       required
                     />
                   </div>
-
+  
                   <!-- Data e Orçamento -->
                   <div class="row">
                     <div class="col-md-12">
@@ -713,7 +665,7 @@
                       </div>
                     </div>
                   </div>
-
+  
                   <!-- Descrição com Summernote -->
                   <div class="mb-4">
                     <label for="id_descricao" class="form-label"
@@ -726,7 +678,7 @@
                       placeholder="Descreva seu projeto com detalhes..."
                     ></textarea>
                   </div>
-
+  
                   <!-- Botão -->
                   <div class="text-center">
                     <button type="submit" class="btn btn-lg btn-primary px-5">
@@ -808,9 +760,8 @@
                     data-bs-parent="#faqAccordion"
                   >
                     <div class="accordion-body">
-                      Respondemos sua solicitação de orçamento em até 48 horas e
-                      costumamos entregar o site pronto em menos de 15 dias,
-                      dependendo da complexidade do projeto.
+                      Respondemos sua solicitação de orçamento em até 48 horas e costumamos entregar o site pronto em menos de 15 dias, dependendo da
+                      complexidade do projeto.
                     </div>
                   </div>
                 </div>
@@ -906,8 +857,8 @@
                     data-bs-parent="#faqAccordion"
                   >
                     <div class="accordion-body">
-                      Criamos os sites com WordPress, permitindo que você edite
-                      textos e imagens se desejar, sem precisar programar.
+                      Criamos os sites com WordPress, permitindo
+                      que você edite textos e imagens se desejar, sem precisar programar.
                     </div>
                   </div>
                 </div>
@@ -1000,18 +951,14 @@
               <h6 class="fw-bold mb-3">Área Administrativa</h6>
               <p class="mb-1">
                 <a
-                  href="{% url 'login' %}"
-                  class="text-white text-decoration-none"
-                  >Entrar</a
-                >
+                href="{% url 'login' %}"
+                class="text-white text-decoration-none"
+                >Entrar</a>
               </p>
-              <p>
-                <a
-                  href="{% url 'modelos_sites' %}"
-                  class="text-white text-decoration-none"
-                  >Modelos Disponíveis</a
-                >
-              </p>
+              <p><a
+                href="{% url 'modelos_sites' %}"
+                class="text-white text-decoration-none"
+                >Modelos Disponíveis</a></p>
             </div>
 
             <!-- Coluna 4: Ajuda -->
@@ -1103,17 +1050,19 @@
             placeholder: "dd/mm/aaaa",
             showMaskOnHover: false,
             showMaskOnFocus: true,
-          },
+          }
         );
+
+        
       });
     </script>
 
     <script>
-      window.addEventListener("DOMContentLoaded", function () {
-        const form = document.getElementById("orcamentoForm");
-        const messages = document.querySelector(".alert");
+      window.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('orcamentoForm');
+        const messages = document.querySelector('.alert');
         if (messages && form) {
-          form.scrollIntoView({ behavior: "smooth" });
+          form.scrollIntoView({ behavior: 'smooth' });
         }
       });
     </script>
@@ -1140,5 +1089,7 @@
     >
       <i class="fab fa-whatsapp"></i>
     </a>
+
+
   </body>
 </html>
