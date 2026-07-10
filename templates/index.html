@@ -723,7 +723,7 @@
 
               <!-- Card: WhatsApp -->
               <a
-                href="https://wa.me/5589999162266?text=Olá!+Tenho+uma+dúvida"
+                href="https://wa.me/558994597303?text=Olá!+Tenho+uma+dúvida"
                 target="_blank"
                 class="text-decoration-none"
               >
@@ -920,7 +920,7 @@
                   <i class="fab fa-instagram"></i>
                 </a>
                 <a
-                  href="https://wa.me/5589999162266?text=Olá!+Preciso+de+um+site"
+                  href="https://wa.me/558994597303?text=Olá!+Preciso+de+um+site"
                   target="_blank"
                   class="btn btn-outline-light btn-sm rounded-circle"
                   aria-label="WhatsApp"
@@ -949,19 +949,24 @@
             <!-- Coluna 3: Área administrativa -->
             <div class="col-md-2 mb-4">
               <h6 class="fw-bold mb-3">Área Administrativa</h6>
-              <a
+              <p class="mb-1">
+                <a
                 href="{% url 'login' %}"
                 class="text-white text-decoration-none"
-                >Entrar</a
-              >
+                >Entrar</a>
+              </p>
+              <p><a
+                href="{% url 'modelos_sites' %}"
+                class="text-white text-decoration-none"
+                >Modelos Disponíveis</a></p>
             </div>
 
             <!-- Coluna 4: Ajuda -->
             <div class="col-md-2 mb-4">
               <h6 class="fw-bold mb-3">Ajuda</h6>
-              <p class="mb-2">
+              <p class="mb-1">
                 <a
-                  href="https://wa.me/5589999162266?text=Olá!+Preciso+de+suporte+técnico"
+                  href="https://wa.me/558994597303?text=Olá!+Preciso+de+suporte+técnico"
                   target="_blank"
                   class="text-white text-decoration-none"
                 >
@@ -970,7 +975,7 @@
               </p>
               <p>
                 <a
-                  href="https://wa.me/5589999162266?text=Olá!+Gostaria+de+falar+com+a+equipe+da+Vocare+Sites"
+                  href="https://wa.me/558994597303?text=Olá!+Gostaria+de+falar+com+a+equipe+da+Vocare+Sites"
                   target="_blank"
                   class="text-white text-decoration-none"
                 >
@@ -1061,6 +1066,30 @@
         }
       });
     </script>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("orcamentoForm");
+        const messages = document.querySelector(".alert");
+
+        if (messages && form) {
+          form.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    </script>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a
+      href="https://wa.me/558994597303?text=Olá!+Gostaria+de+solicitar+um+site."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Fale conosco pelo WhatsApp"
+      title="Fale conosco pelo WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
 
   </body>
 </html>
